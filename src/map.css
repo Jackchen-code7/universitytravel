@@ -1,0 +1,228 @@
+main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 67% 42%, #2f27731a, #070a2090 90%),
+    url('/images/cosmos.webp') center center / cover;
+}
+.map-window {
+  position: absolute;
+  inset: 0 0 0 calc(var(--panel-width) + var(--gutter));
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+.map-window:active { cursor: grabbing; }
+.space, .orbits, .flight-path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.space { transform-origin: center; }
+.orbits, .flight-path { overflow: visible; pointer-events: none; fill: none; }
+.orbits { stroke: rgb(167 182 246 / 19%); stroke-width: 1; }
+.orbits path { vector-effect: non-scaling-stroke; }
+.orbits path:nth-child(2n) { stroke-opacity: .8; }
+.jump-galaxy {
+  position: absolute;
+  width: 68%;
+  top: -2%;
+  left: -12%;
+  opacity: .27;
+  mix-blend-mode: screen;
+}
+.jump-galaxy.second { left: 45%; top: -8%; transform: rotate(55deg); }
+.map-planet {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-items: center;
+  opacity: .91;
+  color: #d7daec;
+}
+.map-planet .sphere {
+  position: absolute;
+  inset: 0;
+  transition: scale .3s ease;
+  filter: drop-shadow(0 2px 10px rgb(142 163 232 / 13%));
+}
+.map-planet:hover .sphere { scale: 1.08; }
+.map-planet:hover { opacity: 1; }
+.map-planet .sphere.saturn { scale: 1.07; }
+.map-planet:hover .sphere.saturn { scale: 1.13; }
+.map-stop { opacity: 1; }
+.map-stop .sphere { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--glow) 50%, transparent)); }
+.map-stop:has(.earth), .map-stop:has(.neptune) { --glow: #3d94fa; }
+.map-stop:has(.mars), .map-stop:has(.venus), .map-stop:has(.jupiter) { --glow: #ff824d; }
+.map-stop:has(.moon), .map-stop:has(.saturn) { --glow: #c2c7ff; }
+.map-stop::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--glow) 38%, transparent);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--glow) 18%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--glow) 25%, transparent);
+}
+.map-stop:has(.saturn)::before { inset: 21%; }
+.planet-label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  position: absolute;
+  top: calc(50% + var(--label-offset) + 8px);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 6px #000, 0 2px 12px #010213;
+}
+.map-stop .planet-label, .route-tag {
+  background: rgb(13 15 33 / 90%);
+  border: 1px solid rgb(200 201 254 / 25%);
+  box-shadow: 0 4px 20px #0004;
+  backdrop-filter: blur(14px);
+}
+.map-stop .planet-label {
+  top: calc(50% + var(--label-offset) + 15px);
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  padding: 6px 12px 6px 7px;
+  gap: 8px;
+  border-radius: 11px;
+}
+.planet-label i {
+  background: var(--stop-color);
+  width: 21px;
+  height: 21px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #071a25;
+  border-radius: 6px;
+  line-height: 21px;
+  font-style: normal;
+  text-align: center;
+  text-shadow: none;
+}
+.map-stop.end .planet-label i { color: white; background-color: #fb6568; }
+.flight-path { stroke-linecap: round; }
+.trail { stroke: #9166fd; stroke-width: 9px; filter: blur(7px); }
+.beam { stroke: #9c78ff; stroke-width: 4.5px; filter: drop-shadow(0 0 7px #7548ff); }
+.pulse { stroke: #eee9ff; stroke-width: 1.6px; }
+.spark {
+  stroke: white;
+  stroke-width: 3px;
+  stroke-dasharray: 1.5 98.5;
+  filter: drop-shadow(0 0 4px white);
+  animation: course 4.8s linear infinite;
+}
+@keyframes course { to { stroke-dashoffset: -100; } }
+.ship-marker {
+  pointer-events: none;
+  position: absolute;
+  aspect-ratio: 1;
+  transition: top 80ms linear, left 80ms linear;
+  filter: drop-shadow(1px 4px 5px #020319a8);
+}
+.ship-marker::before {
+  content: "";
+  position: absolute;
+  inset: 41% 83% 43% -70%;
+  clip-path: polygon(0 50%,100% 0,100% 100%);
+  background: linear-gradient(to left, #fff, #d9c0ff 22%, #9554ff94 60%, transparent);
+  filter: blur(3px);
+}
+.ship-marker .art {
+  position: absolute;
+  width: 200%;
+  left: -50%;
+  top: -50%;
+  transform: rotate(-11deg) scale(.5);
+}
+.route-tag {
+  position: absolute;
+  translate: -50% 0;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-color: #bda4ff80;
+  color: #e5e0ff;
+  font-size: 14px;
+  background: rgb(31 26 61 / 92%);
+  box-shadow: 0 3px 18px #0a061d66, inset 0 0 16px #c2aaff0c;
+  border-radius: 12px;
+  padding: 0 14px;
+}
+.route-tag:hover { background: #352660; border-color: var(--lavender); }
+.route-tag svg { color: #c6afff; }
+.route-tag strong { color: #fff; font-size: 14px; }
+.route-tag i { display: block; width: 1px; height: 13px; background: #ae9ae356; margin: 0 3px; }
+.map-controls {
+  position: absolute;
+  left: 20px;
+  top: var(--gutter);
+  display: flex;
+  gap: 10px;
+  z-index: 1;
+}
+.map-tools {
+  position: absolute;
+  bottom: var(--gutter);
+  right: var(--gutter);
+  display: grid;
+  gap: 12px;
+  width: 46px;
+  cursor: auto;
+}
+.map-tools > button, .map-tools .menu-trigger, .zoom-buttons, .map-controls .menu-trigger, .return-route {
+  background-color: rgb(17 20 38 / 87%);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 20%);
+  backdrop-filter: blur(18px);
+  border-radius: 13px;
+  color: #f0f0fe;
+}
+.map-controls .menu-trigger, .return-route { padding: 0 14px; font-size: 14px; height: 42px; gap: 9px; }
+.galaxies .menu-trigger svg:first-child { color: #c2adff; }
+.galaxies .menu-options { left: 0; right: auto; }
+.galaxies .menu-options button { justify-content: flex-start; gap: 10px; min-width: 172px; height: 48px; }
+.galaxies .menu-options .art { width: 28px; }
+.galaxies .menu-options svg { margin-left: auto; }
+.map-tools > button, .map-tools .menu-trigger, .zoom-buttons button { width: 100%; height: 46px; }
+.map-tools > button:hover, .map-tools .menu-trigger:hover, .map-controls .menu-trigger:enabled:hover, .return-route:hover {
+  background-color: #252943;
+  border-color: #a393ea85;
+}
+.zoom-buttons { display: grid; border-radius: 13px; }
+.zoom-buttons button:hover svg { color: var(--lavender); }
+.zoom-buttons button:disabled { opacity: .4; }
+.zoom-buttons::before { content: ''; position: absolute; inset: 50% 9px auto; height: 1px; background: var(--border); }
+.zoom-level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: 13px Arial, sans-serif;
+  position: absolute;
+  bottom: var(--gutter);
+  right: calc(var(--gutter) + 64px);
+}
+.layers .menu-options { top: auto; bottom: 0; right: calc(100% + 10px); }
+.toggle {
+  display: flex;
+  align-items: center;
+  background: #494c65;
+  padding: 3px;
+  width: 30px;
+  height: 18px;
+  border-radius: 12px;
+}
+.toggle i { width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s; }
+[aria-pressed=true] .toggle { background: #946dff; }
+[aria-pressed=true] .toggle i { transform: translateX(12px); }
