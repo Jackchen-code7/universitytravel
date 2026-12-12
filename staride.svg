@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" fill="none">
+  <defs>
+    <linearGradient id="planet" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop stop-color="#e2d6ff"/><stop offset=".44" stop-color="#a489ff"/><stop offset="1" stop-color="#6542fa"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#8660ff"/><stop offset=".7" stop-color="#ddd1ff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="25" cy="25" r="17" fill="url(#planet)"/>
+  <path d="M10 21C-12 44 8 45 33 26L39 20 36 17C6 39-1 37 10 21Z" fill="#171433"/>
+  <path d="M13 16C-7 36 4 38 34 19L37 21C6 46-12 40 13 16Z" fill="url(#trail)"/>
+  <path d="M40 2Q40 12 50 12Q40 14 39 23Q37 14 28 14Q38 12 40 2Z" fill="#fff"/>
+</svg>
